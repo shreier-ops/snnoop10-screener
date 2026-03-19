@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>רשימת SNNOOP10 — סינון דגלים אדומים בכאב ראש</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2336;
+    --border: #2a3050;
+    --red: #e84a4a;
+    --orange: #f07a30;
+    --green: #3ecf8e;
+    --text: #e8eaf2;
+    --muted: #7a84a8;
+    --accent: #4f7fff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header-left h1 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .header-left h1 span {
+    color: var(--red);
+    font-family: 'Space Mono', monospace;
+  }
+  .header-left p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: center;
+  }
+  .badge-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--red);
+    line-height: 1;
+  }
+  .badge-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── PATIENT BAR ── */
+  .patient-bar {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .patient-bar label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .patient-bar input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    padding: 7px 12px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .patient-bar input:focus { border-color: var(--accent); }
+  .patient-bar input[type="text"] { width: 200px; }
+  .patient-bar input[type="number"] { width: 80px; }
+  .patient-bar select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    padding: 7px 12px;
+    outline: none;
+    cursor: pointer;
+  }
+  .btn-reset {
+    margin-right: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.82rem;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    margin-top: 36px;
+  }
+  .section-title:first-of-type { margin-top: 0; }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag-red { background: rgba(232,74,74,.15); color: var(--red); border: 1px solid rgba(232,74,74,.3); }
+  .tag-orange { background: rgba(240,122,48,.15); color: var(--orange); border: 1px solid rgba(240,122,48,.3); }
+  .section-title h2 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── FLAG CARDS ── */
+  .flags-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .flag-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    transition: border-color .18s, background .18s, transform .12s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .flag-card::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--border);
+    transition: background .18s;
+  }
+  .flag-card:hover { border-color: #3a4470; transform: translateX(-2px); }
+
+  /* checked states */
+  .flag-card.checked-red {
+    background: rgba(232,74,74,.07);
+    border-color: rgba(232,74,74,.5);
+  }
+  .flag-card.checked-red::before { background: var(--red); }
+
+  .flag-card.checked-orange {
+    background: rgba(240,122,48,.07);
+    border-color: rgba(240,122,48,.5);
+  }
+  .flag-card.checked-orange::before { background: var(--orange); }
+
+  /* checkbox */
+  .flag-checkbox {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .18s;
+    margin-top: 1px;
+  }
+  .flag-card.checked-red .flag-checkbox {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .flag-card.checked-orange .flag-checkbox {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .flag-checkbox svg { display: none; }
+  .flag-card.checked-red .flag-checkbox svg,
+  .flag-card.checked-orange .flag-checkbox svg { display: block; }
+
+  /* code + content */
+  .flag-code {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 3px;
+    min-width: 28px;
+  }
+  .flag-content { flex: 1; }
+  .flag-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .flag-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .flag-stat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-top: 6px;
+    display: inline-block;
+  }
+  .flag-card.checked-red .flag-stat { color: var(--red); border-color: rgba(232,74,74,.3); }
+  .flag-card.checked-orange .flag-stat { color: var(--orange); border-color: rgba(240,122,48,.3); }
+
+  /* ── NOTES ── */
+  .notes-area {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 10px;
+  }
+  .notes-area label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .notes-area textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color .2s;
+  }
+  .notes-area textarea:focus { border-color: var(--accent); }
+
+  /* ── RESULTS PANEL ── */
+  .results-panel {
+    position: fixed;
+    bottom: 0; right: 0; left: 0;
+    background: var(--surface);
+    border-top: 1.5px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    z-index: 100;
+  }
+  .result-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .count-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .dot-red { background: var(--red); }
+  .dot-orange { background: var(--orange); }
+  .result-count span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .result-count strong {
+    font-family: 'Space Mono', monospace;
+    color: var(--text);
+  }
+
+  .verdict {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .verdict-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .verdict-positive {
+    background: rgba(232,74,74,.15);
+    color: var(--red);
+    border: 1px solid rgba(232,74,74,.4);
+  }
+  .verdict-negative {
+    background: rgba(62,207,142,.1);
+    color: var(--green);
+    border: 1px solid rgba(62,207,142,.3);
+  }
+  .verdict-text {
+    font-size: 0.78rem;
+    color: var(--muted);
+    max-width: 320px;
+    line-height: 1.4;
+  }
+
+  .btn-print {
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 9px 20px;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .btn-print:hover { opacity: 0.85; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; color: #000; }
+    header { background: #f5f5f5; border-color: #ddd; }
+    .header-left h1 span { color: #c0392b; }
+    .patient-bar { background: #f9f9f9; border-color: #ddd; }
+    .flag-card { background: #fff; border-color: #ccc; break-inside: avoid; }
+    .flag-card.checked-red { background: #fff5f5; border-color: #e84a4a; }
+    .flag-card.checked-orange { background: #fff8f0; border-color: #f07a30; }
+    .results-panel { position: static; border-top: 2px solid #ddd; margin-top: 24px; background: #f9f9f9; }
+    .btn-print, .btn-reset { display: none; }
+    .notes-area textarea { border-color: #ccc; }
+    .flag-desc { color: #555; }
+    .flag-stat { color: #888; }
+    .flag-code { color: #888; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 20px 16px; }
+    .patient-bar { padding: 12px 16px; }
+    main { padding: 20px 12px 100px; }
+    .results-panel { padding: 12px 16px; }
+    .verdict-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>רשימת <span>SNNOOP10</span> — דגלים אדומים וכתומים</h1>
+    <p>García-Azorín et al., Cephalalgia 2022 · סינון כאב ראש משני בסיכון גבוה</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div class="badge">
+      <div class="badge-num" id="totalCount">0</div>
+      <div class="badge-label">דגלים חיוביים</div>
+    </div>
+    <div class="badge">
+      <div class="badge-num" style="color:var(--muted);font-size:1.1rem;">100%</div>
+      <div class="badge-label">רגישות הרשימה</div>
+    </div>
+  </div>
+</header>
+
+<div class="patient-bar">
+  <label>שם מטופל:</label>
+  <input type="text" id="patientName" placeholder="שם מלא">
+  <label>גיל:</label>
+  <input type="number" id="patientAge" placeholder="גיל" min="0" max="120">
+  <label>מין:</label>
+  <select id="patientGender">
+    <option value="">—</option>
+    <option value="זכר">זכר</option>
+    <option value="נקבה">נקבה</option>
+  </select>
+  <label>תאריך:</label>
+  <input type="text" id="examDate" placeholder="dd/mm/yyyy">
+  <button class="btn-reset" onclick="resetAll()">✕ אפס הכל</button>
+</div>
+
+<main>
+
+  <!-- RED FLAGS -->
+  <div class="section-title">
+    <span class="section-tag tag-red">🚩 דגלים אדומים</span>
+    <h2>ממצאים המצריכים הערכה דחופה</h2>
+  </div>
+
+  <div class="flags-grid" id="flagsGrid">
+
+    <!-- S1 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S1</div>
+      <div class="flag-content">
+        <div class="flag-title">תסמינים סיסטמיים כולל חום</div>
+        <div class="flag-desc">קיום חום, הזעות לילה, ירידה לא מוסברת במשקל, כאב שרירים ומפרקים — מרמז על זיהום, ממאירות או מחלה דלקתית סיסטמית</div>
+        <div class="flag-stat">ספציפיות 89% | PPV 53.8%</div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S2</div>
+      <div class="flag-content">
+        <div class="flag-title">ניאופלזמה בהיסטוריה הרפואית</div>
+        <div class="flag-desc">היסטוריה של סרטן (כולל אחרי טיפול) — מעלה חשד לגרורות מוחיות או מנינגיטיס קרצינומטוטית</div>
+        <div class="flag-stat">ספציפיות 89.1% | PPV 60%</div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S3</div>
+      <div class="flag-content">
+        <div class="flag-title">גירעון נוירולוגי או תפקוד לקוי</div>
+        <div class="flag-desc">חולשה, הפרעות ראייה, שפה, קואורדינציה, ירידה קוגניטיבית, שינוי ברמת ההכרה, פרכוסים — הסימן הרגיש ביותר ברשימה</div>
+        <div class="flag-stat">רגישות 75.5% — הגבוהה ביותר | AUC 0.62</div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S4</div>
+      <div class="flag-content">
+        <div class="flag-title">התחלה פתאומית / "כאב הרעם" (Thunderclap)</div>
+        <div class="flag-desc">כאב ראש המגיע לשיא תוך שנייה עד דקה — מרמז על דימום תת-עכבישי, פסאודו-אנאוריזם, או תת-לחץ CSF</div>
+        <div class="flag-stat">רגישות 53.3% | ספציפיות 56.3%</div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S5</div>
+      <div class="flag-content">
+        <div class="flag-title">גיל מעל 50 בהתחלת הכאב</div>
+        <div class="flag-desc">כאב ראש חדש לאחר גיל 50 — מעלה חשד לארטריטיס טמפורלית (GCA), ממאירות, ופתולוגיה כרמק-ווסקולרית</div>
+        <div class="flag-stat">AUC 0.68 — הגבוה ביותר | OR מולטי-ווריאט: 2.82</div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S6</div>
+      <div class="flag-content">
+        <div class="flag-title">שינוי בדפוס הכאב או התחלה חדשה לאחרונה</div>
+        <div class="flag-desc">שינוי בתדירות, עצמה, אופי או מיקום הכאב לעומת הדפוס הרגיל — רלוונטי גם במיגרנה כרונית בהחמרה</div>
+        <div class="flag-stat">רגישות 64.4% | ספציפיות 40%</div>
+      </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S7</div>
+      <div class="flag-content">
+        <div class="flag-title">כאב ראש תנוחתי (Positional headache)</div>
+        <div class="flag-desc">כאב המחמיר בשכיבה (מרמז על יתר לחץ תוך-גולגולתי) או מוקל בשכיבה (מרמז על תת-לחץ CSF או דלף נוזל עמוד שדרה)</div>
+        <div class="flag-stat">רגישות 44.4% | ספציפיות 54.5%</div>
+      </div>
+    </div>
+
+    <!-- S8 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S8</div>
+      <div class="flag-content">
+        <div class="flag-title">כאב ראש המוחמר בהתעטשות, שיעול או מאמץ פיזי</div>
+        <div class="flag-desc">כאב ראש המופיע או מחמיר בפעולות המעלות לחץ תוך-גולגולתי — מרמז על מנינגיומה, מומי Chiari, או אנאוריזם</div>
+        <div class="flag-stat">רגישות 37.7% | ספציפיות 61.8%</div>
+      </div>
+    </div>
+
+    <!-- S9 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S9</div>
+      <div class="flag-content">
+        <div class="flag-title">בצקת פפילרית (Papilledema)</div>
+        <div class="flag-desc">נפיחות של ראש עצב הראייה בבדיקת קרקעית עין — ממצא ישיר ליתר לחץ תוך-גולגולתי, דורש הערכה מיידית</div>
+        <div class="flag-stat">דגל אדום קלאסי — בדיקה עינית מחויבת</div>
+      </div>
+    </div>
+
+    <!-- S10 -->
+    <div class="flag-card" data-type="red" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S10</div>
+      <div class="flag-content">
+        <div class="flag-title">כאב ראש פרוגרסיבי והצגה אטיפית</div>
+        <div class="flag-desc">כאב ראש שמחמיר בהדרגה לאורך שבועות/חודשים, או שמאפייניו אינם תואמים אף הגדרת כאב ראש ראשוני מוכרת</div>
+        <div class="flag-stat">רגישות 66.7% | ספציפיות 32.7%</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ORANGE FLAGS -->
+  <div class="section-title">
+    <span class="section-tag tag-orange">🟠 דגלים כתומים</span>
+    <h2>ממצאים המצריכים בדיקה נוספת</h2>
+  </div>
+
+  <div class="flags-grid">
+
+    <!-- S11 -->
+    <div class="flag-card" data-type="orange" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S11</div>
+      <div class="flag-content">
+        <div class="flag-title">הריון או לאחר לידה (Puerperium)</div>
+        <div class="flag-desc">כאב ראש חדש בהריון או עד 6 שבועות לאחר לידה — מרמז על פרה-אקלמפסיה, טרומבוזה של ורידי המוח (CVST), או PRES</div>
+        <div class="flag-stat">לא היו מקרים בסדרה — דגל כתום קלאסי</div>
+      </div>
+    </div>
+
+    <!-- S12 -->
+    <div class="flag-card" data-type="orange" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S12</div>
+      <div class="flag-content">
+        <div class="flag-title">כאב בעין עם תסמינים אוטונומיים גולגולתיים</div>
+        <div class="flag-desc">כאב חד בעין יחד עם: הפרשה מהאף, הזלה, גודש, דמעות, פטוזיס, מיוזיס — מחשיד ל-Cluster headache, אך גם לגלאוקומה חריפה או פתולוגיה עינית</div>
+        <div class="flag-stat">ספציפיות 76.4% | OR נמוך: 0.38 לסיכון גבוה</div>
+      </div>
+    </div>
+
+    <!-- S13 -->
+    <div class="flag-card" data-type="orange" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S13</div>
+      <div class="flag-content">
+        <div class="flag-title">התחלת כאב ראש לאחר טראומה</div>
+        <div class="flag-desc">קשר זמני בין פגיעת ראש/צוואר לבין תחילת הכאב — מרמז על המטומה תת-דורלית, דימום אפידורלי, חבלת מוח, או פריחת עורק צווארי</div>
+        <div class="flag-stat">ספציפיות 94.5% — הגבוהה ביותר | PPV 76.9%</div>
+      </div>
+    </div>
+
+    <!-- S14 -->
+    <div class="flag-card" data-type="orange" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S14</div>
+      <div class="flag-content">
+        <div class="flag-title">פתולוגיה של מערכת החיסון</div>
+        <div class="flag-desc">HIV, שימוש בסטרואידים/אימונוסופרסיבים, השתלת איבר — מעלה חשד לזיהומים אופורטוניסטיים (קריפטוקוקוס, CMV, טוקסופלזמה) ולממאירות</div>
+        <div class="flag-stat">ספציפיות 83.6% | PPV 47%</div>
+      </div>
+    </div>
+
+    <!-- S15 -->
+    <div class="flag-card" data-type="orange" onclick="toggleFlag(this)">
+      <div class="flag-checkbox">
+        <svg width="13" height="10" viewBox="0 0 13 10" fill="none">
+          <path d="M1 5L5 9L12 1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="flag-code">S15</div>
+      <div class="flag-content">
+        <div class="flag-title">כאב ראש עקב שימוש יתר בתרופות (MOH)</div>
+        <div class="flag-desc">שימוש בתרופות נגד כאב ≥10–15 ימים בחודש למשך >3 חודשים — גורם לכאב ראש כרוני ומשנה תגובה לטיפול; לא נמצא בקרב מטופלי סיכון גבוה בסדרה</div>
+        <div class="flag-stat">ספציפיות 85.2% | לא נמצא בקבוצת סיכון גבוה</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes-area" style="margin-top:28px;">
+    <label>הערות קליניות נוספות:</label>
+    <textarea id="clinicalNotes" placeholder="תיאור הכאב, ממצאי בדיקה גופנית, החלטה קלינית, המשך טיפול..."></textarea>
+  </div>
+
+  <div style="margin-top:16px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:0.78rem;color:var(--muted);line-height:1.6;">
+    <strong style="color:var(--text);">הערת מחבר המאמר:</strong>
+    רגישות רשימת SNNOOP10 בזיהוי כאב ראש בסיכון גבוה עמדה על 100% (CI 90.2%–100%) — כל מטופל עם כאב ראש בסיכון גבוה הציג לפחות דגל אחד חיובי.
+    נוכחות אפילו דגל אחד מחייבת שלילת סיבה משנית טרם אבחנת כאב ראש ראשוני.
+    מקור: García-Azorín D et al., <em>Cephalalgia</em> 2022;42(14):1521–1531.
+  </div>
+
+</main>
+
+<!-- RESULTS BAR -->
+<div class="results-panel">
+  <div class="result-count">
+    <div class="count-dot dot-red"></div>
+    <span>דגלים אדומים: <strong id="redCount">0</strong></span>
+  </div>
+  <div class="result-count">
+    <div class="count-dot dot-orange"></div>
+    <span>דגלים כתומים: <strong id="orangeCount">0</strong></span>
+  </div>
+  <div class="verdict">
+    <div class="verdict-badge" id="verdictBadge" style="display:none;"></div>
+    <div class="verdict-text" id="verdictText"></div>
+  </div>
+  <button class="btn-print" onclick="window.print()">🖨 הדפסה / PDF</button>
+</div>
+
+<script>
+  // Set today's date
+  const today = new Date();
+  document.getElementById('examDate').value =
+    String(today.getDate()).padStart(2,'0') + '/' +
+    String(today.getMonth()+1).padStart(2,'0') + '/' +
+    today.getFullYear();
+
+  function toggleFlag(card) {
+    const type = card.dataset.type;
+    const cls = 'checked-' + type;
+    card.classList.toggle(cls);
+    updateCounts();
+  }
+
+  function updateCounts() {
+    const reds   = document.querySelectorAll('.flag-card.checked-red').length;
+    const oranges = document.querySelectorAll('.flag-card.checked-orange').length;
+    const total  = reds + oranges;
+
+    document.getElementById('redCount').textContent    = reds;
+    document.getElementById('orangeCount').textContent = oranges;
+    document.getElementById('totalCount').textContent  = total;
+
+    const badge = document.getElementById('verdictBadge');
+    const text  = document.getElementById('verdictText');
+
+    if (total === 0) {
+      badge.style.display = 'none';
+      text.textContent = '';
+    } else {
+      badge.style.display = 'inline-block';
+      badge.className = 'verdict-badge verdict-positive';
+      badge.textContent = `⚠ ${total} דגל${total>1?'ים':''} חיובי${total>1?'ים':''}`;
+      text.textContent = 'נדרשת שלילת סיבה משנית לכאב הראש טרם אבחנה ראשונית. שקול בדיקות דם, הדמיה, ו/או ייעוץ נוירולוגי.';
+    }
+  }
+
+  function resetAll() {
+    if (!confirm('לאפס את כל הנתונים?')) return;
+    document.querySelectorAll('.flag-card').forEach(c => {
+      c.classList.remove('checked-red','checked-orange');
+    });
+    document.getElementById('patientName').value = '';
+    document.getElementById('patientAge').value  = '';
+    document.getElementById('patientGender').value = '';
+    document.getElementById('clinicalNotes').value = '';
+    updateCounts();
+  }
+</script>
+</body>
+</html>
